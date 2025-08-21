@@ -12,7 +12,7 @@ import os
 import numpy as np
 import torch
 
-from plotting.drawer import plot_gantt_chart
+from visualization import gantt_chart, precedence_chart
 from solution_methods.helper_functions import load_job_shop_env, load_parameters, initialize_device, set_seeds
 from solution_methods.L2D.src.agent_utils import sample_select_action, greedy_select_action
 from solution_methods.L2D.src.env_test import NipsJSPEnv_test as Env_test
@@ -119,19 +119,24 @@ def main(param_file=PARAM_FILE):
         save_gantt = output_config.get('save_gantt')
         save_results = output_config.get('save_results')
         show_gantt = output_config.get('show_gantt')
+        show_precedences = output_config.get('show_precedences')
 
         if save_gantt or save_results:
             output_dir, exp_name = output_dir_exp_name(parameters)
             output_dir = os.path.join(output_dir, f"{exp_name}")
             os.makedirs(output_dir, exist_ok=True)
 
+        # Draw precedence relations if required
+        if show_precedences:
+            precedence_chart.plot(jobShopEnv)
+
         # Plot Gantt chart if required
         if show_gantt or save_gantt:
             logging.info("Generating Gantt chart.")
-            plt = plot_gantt_chart(jobShopEnv)
+            plt = gantt_chart.plot(jobShopEnv)
 
             if save_gantt:
-                plt.savefig(output_dir + "\gantt.png")
+                plt.savefig(output_dir + "/gantt.png")
                 logging.info(f"Gantt chart saved to {output_dir}")
 
             if show_gantt:

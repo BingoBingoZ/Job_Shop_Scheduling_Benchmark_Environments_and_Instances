@@ -1,3 +1,6 @@
+![python](https://img.shields.io/badge/python-3.10%20%7C%203.11%20%7C%203.12-blue)
+[![License: GPLv3](https://img.shields.io/badge/License-MIT-blue.svg)](https://github.com/ai-for-decision-making-tue/Job_Shop_Scheduling_Benchmark_Environments_and_Instances/blob/main/LICENSE)
+
 ## Job Shop Scheduling Benchmark: Environments and Instances for Learning and Non-learning Methods
 
 ### 📖 Overview:
@@ -6,29 +9,31 @@ This repository provides a comprehensive benchmarking environment for a variety 
 ### 🛠 Solution Methods:
 The repository includes exact, heuristic and learning based solution methods, each compatible with one or more machine scheduline problem variants:
 
-| Solution methods | Type | JSP | FSP | FJSP | FJSP SDST | FAJSP | Online (F)JSP |
+| Solution methods | Type | JSP | FSP | FJSP | SDST | AJSP | Dynamic JSP |
 | :----: | :---:| :---:| :---: | :---: | :---: | :---: | :---: |
-| MILP | Exact | ✓ | ✓ | ✓ | ✓ | | | 
-| CP-SAT | Exact | ✓ | ✓ | ✓ | ✓ | | |
+| MILP | Exact | ✓ | ✓ | ✓ | ✓ | ✓ | ✗ | 
+| CP-SAT | Exact | ✓ | ✓ | ✓ | ✓ | ✓ | ✗ |
 | Dispatching Rules | Heuristic | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
-| Genetic Algorithm | Heuristic |✓ | ✓ | ✓ | ✓ | ✓ | |
-| FJSP-DRL | DRL | ✓ | ✓ | ✓ | |  | |
-| L2D | DRL |✓ | ✓ | | | | |
-| DANIEL | DRL | ✓ | ✓ | ✓ | | | |  
+| Genetic Algorithm | Heuristic |✓ | ✓ | ✓ | ✓ | ✓ | ✗ |
+| L2D | DRL |✓ | ✓ | ✗ | ✗ | ✗ | |
+| FJSP-DRL | DRL | ✓ | ✓ | ✓ | ✗ | ✗ | ✓ |
+| DANIEL | DRL | ✓ | ✓ | ✓ | ✗ | ✗ | |  
 
 ### 🚀 How to use:
 
 Here we provide some short examples on how to use the solution methods in this repository. For more detailed information and more examples, please refer to the tutorials [here][2] and [here][3].
 
-1. **Dispatching Rules:** 
+1. **Dispatching Rules:**
+
   ```python
-  from solution_methods.dispatching_rules import run_dispatching_rules
-  from solution_methods.helper_functions import load_job_shop_env, load_parameters
-  
-  parameters = load_parameters("configs/dispatching_rules.toml")
-  jobShopEnv = load_job_shop_env(parameters['instance'].get('problem_instance'))
-  
-  makespan, jobShopEnv = run_dispatching_rules(jobShopEnv, **parameters)
+
+from solution_methods.L2D import run_dispatching_rules
+from solution_methods.helper_functions import load_job_shop_env, load_parameters
+
+parameters = load_parameters("configs/dispatching_rules.toml")
+jobShopEnv = load_job_shop_env(parameters['instance'].get('problem_instance'))
+
+makespan, jobShopEnv = run_dispatching_rules(jobShopEnv, **parameters)
   ```
 
 2. **Genetic Algorithm:**  
@@ -53,14 +58,20 @@ Here we provide some short examples on how to use the solution methods in this r
   jobShopEnv = load_job_shop_env(parameters['instance'].get('problem_instance'))
   makespan, jobShopEnv = run_L2D(jobShopEnv, **parameters)
   ```
-  
+
+### 🖼️ Plotting:
+We provide plotting functions to draw both the precedence relations  between operationsand the Gantt chart for the job shop scheduling problems:
+
+
+| ![Precedence Constraints](assets/images/precedence_constraints.PNG) | ![Gantt Chart](assets/images/gantt_chart.PNG) |
+|---------------------------------------------------------------------|------------------------------------------------|
+
 
 ### 🏗️ Repository Structure
 The repository is structured to provide ease of use and flexibility:
 - **Configs**: Contains the configuration files for the solution methods.
-- **Data**: Contains the problem instances for benchmarking for different problem variants.
-- **Data Parsers**: Parsers for configuring the benchmarking instances in the scheduling environment.
-- **Plotting**: Contains the plotting functions for visualizing the results.
+- **Data**: Contains the problem instances for benchmarking for different problem variants and data parsers for configuring the benchmarking instances in the scheduling environment.
+- **Visualization**: Contains the plotting functions for visualizing the results.
 - **Scheduling Environment**: Defines the core environment components (`job`, `operation`, `machine`, and `jobShop`). Also contains the `simulationEnv` for dynamic scheduling problems with online job arrivals.
 - **Solution Methods**: Contains the solution methods, including exact, heuristic, and learning-based approaches.
 
